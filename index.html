@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cardápio digital da Mily Alfajor - Os melhores alfajores artesanais">
+  <title>Mily Alfajor - Cardápio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    :root {
+      --primary: #4E2A1E;
+      --primary-dark: #4E2A1E;
+      --secondary: #FDEBD0;
+      --text: #4E2A1E;
+      --light: #FFF8F5;
+      --white: #FFFFFF;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      width: 100%;
+    }
+    
+    header {
+      text-align: center;
+      padding: 20px 0;
+      background-color: var(--white);
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+    
+    .logo-container {
+      max-width: 180px;
+      margin: 0 auto 15px;
+    }
+    
+    .logo-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--secondary);
+    }
+    
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+    
+    .subtitle {
+      font-size: 1rem;
+      color: var(--primary);
+      font-weight: 300;
+    }
+    
+    .order-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+    
+    .products-section, .form-section {
+      background: var(--white);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      min-width: 300px;
+      max-width: 500px;
+    }
+    
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      color: var(--primary-dark);
+      position: relative;
+      padding-bottom: 10px;
+      text-align: center;
+    }
+    
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--primary);
+    }
+    
+    .product-list {
+      list-style: none;
+      margin-top: 20px;
+    }
+    
+    .product-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px dashed #eee;
+      gap: 10px;
+    }
+    
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .product-name {
+      font-weight: 500;
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .product-price {
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+    
+    .product-description {
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 3px;
+    }
+    
+    .product-quantity {
+      width: 70px;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    
+    .form-group {
+      margin-bottom: 18px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+    }
+    
+    .payment-methods {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .payment-method {
+      flex: 1;
+      min-width: 80px;
+      text-align: center;
+    }
+    
+    .payment-method input {
+      display: none;
+    }
+    
+    .payment-method label {
+      padding: 8px 5px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: block;
+      font-size: 0.8rem;
+    }
+    
+    .payment-method input:checked + label {
+      border-color: var(--primary);
+      background-color: var(--secondary);
+      color: var(--primary-dark);
+      font-weight: 500;
+    }
+    
+    .payment-icon {
+      font-size: 1.2rem;
+      margin-bottom: 3px;
+      display: block;
+    }
+    
+    .total-section {
+      background: var(--secondary);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    .total-label {
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+    
+    .total-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+    
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      width: 100%;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .coming-soon {
+      text-align: center;
+      margin-top: 25px;
+      padding: 12px;
+      background: #f8f8f8;
+      border-radius: 8px;
+      font-style: italic;
+      color: #777;
+      font-size: 0.9rem;
+    }
+    
+    .whatsapp-icon {
+      font-size: 1.1rem;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: auto;
+      padding: 15px;
+      color: #777;
+      font-size: 0.8rem;
+      background: var(--white);
+    }
+    
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .container {
+        padding: 15px;
+      }
+      
+      header {
+        padding: 15px 0;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 1.4rem;
+      }
+      
+      .order-container {
+        gap: 20px;
+      }
+      
+      .products-section, .form-section {
+        padding: 20px;
+      }
+      
+      .product-item {
+        flex-wrap: wrap;
+      }
+      
+      .product-quantity {
+        width: 100%;
+        margin-top: 5px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      .section-title {
+        font-size: 1.3rem;
+      }
+      
+      .payment-method {
+        min-width: 70px;
+      }
+      
+      .payment-icon {
+        font-size: 1rem;
+      }
+      
+      .payment-method label {
+        font-size: 0.75rem;
+        padding: 6px 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <!-- COLOQUE SUA LOGO AQUI -->
+      <div class="logo-container">
+        <!-- Substitua pelo caminho da sua imagem e remova o style inline -->
+        <img src="LOGOMARCA.png" alt="Mily Alfajor" style="width: 150px; height: 150px; background: #f5f5f5; display: block; margin: 0 auto;">
+      </div>
+      <h1>Mily Alfajor</h1>
+      <p class="subtitle">Alfajores artesanais feitos com amor</p>
+    </div>
+  </header>
+  
+  <main class="container">
+    <div class="order-container">
+      <section class="products-section">
+        <h2 class="section-title">Nossos Sabores</h2>
+        <ul class="product-list">
+          <li class="product-item">
+            <div class="product-info">
+              <div class="product-name">Brigadeiro</div>
+              <div class="product-description">Delicioso brigadeiro cremoso</div>
+            </div>
+            <div class="product-price">R$ 8,00</div>
+            <input type="number" min="0" value="0" class="product-quantity" data-name="Brigadeiro" data-price="8">
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <div class="product-name">Beijinho</div>
+              <div class="product-description">Tradicional beijinho com coco</div>
+            </div>
+            <div class="product-price">R$ 8,00</div>
+            <input type="number" min="0" value="0" class="product-quantity" data-name="Beijinho" data-price="8">
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <div class="product-name">Doce de Leite</div>
+              <div class="product-description">Doce de leite caseiro</div>
+            </div>
+            <div class="product-price">R$ 9,00</div>
+            <input type="number" min="0" value="0" class="product-quantity" data-name="Doce de Leite" data-price="9">
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <div class="product-name">Creme de Avelã</div>
+              <div class="product-description">Creme de avelã premium</div>
+            </div>
+            <div class="product-price">R$ 9,00</div>
+            <input type="number" min="0" value="0" class="product-quantity" data-name="Creme de Avelã" data-price="9">
+          </li>
+          <li class="product-item">
+            <div class="product-info">
+              <div class="product-name">Pistache</div>
+              <div class="product-description">Pistache com toque especial</div>
+            </div>
+            <div class="product-price">R$ 9,00</div>
+            <input type="number" min="0" value="0" class="product-quantity" data-name="Pistache" data-price="9">
+          </li>
+        </ul>
+        
+        <div class="coming-soon">
+          <p>Em breve: Oreo e Kit Kat 🍫</p>
+        </div>
+      </section>
+      
+      <section class="form-section">
+        <h2 class="section-title">Seu Pedido</h2>
+        
+        <form id="pedidoForm">
+          <div class="form-group">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" required placeholder="Digite seu nome">
+          </div>
+          
+          <div class="form-group">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" required placeholder="(XX) XXXXX-XXXX">
+          </div>
+          
+          <div class="form-group">
+            <label for="endereco">Endereço completo</label>
+            <textarea id="endereco" rows="3" required placeholder="Rua, número, bairro, complemento"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label>Forma de pagamento</label>
+            <div class="payment-methods">
+              <div class="payment-method">
+                <input type="radio" id="pix" name="pagamento" value="Pix" checked>
+                <label for="pix">
+                  <i class="fas fa-qrcode payment-icon"></i>
+                  Pix
+                </label>
+              </div>
+              <div class="payment-method">
+                <input type="radio" id="dinheiro" name="pagamento" value="Dinheiro">
+                <label for="dinheiro">
+                  <i class="fas fa-money-bill-wave payment-icon"></i>
+                  Dinheiro
+                </label>
+              </div>
+              <div class="payment-method">
+                <input type="radio" id="cartao" name="pagamento" value="Cartão">
+                <label for="cartao">
+                  <i class="fas fa-credit-card payment-icon"></i>
+                  Cartão
+                </label>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" rows="2" placeholder="Alguma observação sobre seu pedido?"></textarea>
+          </div>
+          
+          <div class="total-section">
+            <div class="total-label">Total do pedido</div>
+            <div class="total-value">R$ <span id="total">0,00</span></div>
+          </div>
+          
+          <button type="submit" class="btn">
+            <i class="fab fa-whatsapp whatsapp-icon"></i> Enviar pedido
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <p>Mily Alfajor &copy; <span id="current-year"></span> - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Atualiza o ano no footer
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+      
+      const quantityInputs = document.querySelectorAll('.product-quantity');
+      const totalElement = document.getElementById('total');
+      const pedidoForm = document.getElementById('pedidoForm');
+      
+      // Format currency
+      const formatCurrency = (value) => {
+        return value.toFixed(2).replace('.', ',');
+      };
+      
+      // Calculate total
+      const calculateTotal = () => {
+        let total = 0;
+        
+        quantityInputs.forEach(input => {
+          const quantity = parseInt(input.value) || 0;
+          const price = parseFloat(input.dataset.price);
+          total += quantity * price;
+        });
+        
+        totalElement.textContent = formatCurrency(total);
+      };
+      
+      // Update total when quantity changes
+      quantityInputs.forEach(input => {
+        input.addEventListener('change', calculateTotal);
+        input.addEventListener('input', calculateTotal);
+      });
+      
+      // Form submission
+      pedidoForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const nome = document.getElementById('nome').value;
+        const telefone = document.getElementById('telefone').value;
+        const endereco = document.getElementById('endereco').value;
+        const pagamento = document.querySelector('input[name="pagamento"]:checked').value;
+        const observacoes = document.getElementById('observacoes').value;
+        const total = totalElement.textContent;
+        
+        // Build products list
+        let productsList = '';
+        let hasProducts = false;
+        
+        quantityInputs.forEach(input => {
+          const quantity = parseInt(input.value) || 0;
+          if (quantity > 0) {
+            hasProducts = true;
+            const name = input.dataset.name;
+            const price = parseFloat(input.dataset.price);
+            const subtotal = quantity * price;
+            
+            productsList += `➤ ${name}: ${quantity} un. - R$ ${formatCurrency(subtotal)}\n`;
+          }
+        });
+        
+        if (!hasProducts) {
+          alert('Por favor, selecione pelo menos um produto!');
+          return;
+        }
+        
+        // Build WhatsApp message
+        let message = `*NOVO PEDIDO - MILY ALFAJOR*\n\n`;
+        message += `*Cliente:* ${nome}\n`;
+        message += `*Telefone:* ${telefone}\n`;
+        message += `*Endereço:* ${endereco}\n`;
+        message += `*Pagamento:* ${pagamento}\n`;
+        if (observacoes) {
+          message += `*Observações:* ${observacoes}\n`;
+        }
+        message += `\n*ITENS DO PEDIDO*\n${productsList}\n`;
+        message += `\n*TOTAL: R$ ${total}*`;
+        
+        // Encode for WhatsApp URL
+        const encodedMessage = encodeURIComponent(message);
+        
+        // WhatsApp number - já formatado para o link
+        const whatsappNumber = '5524992438194';
+        
+        // Open WhatsApp
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+      });
+      
+      // Initialize total calculation
+      calculateTotal();
+      
+      // Máscara para telefone
+      const telefoneInput = document.getElementById('telefone');
+      telefoneInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value.length > 11) value = value.substring(0, 11);
+        
+        if (value.length > 0) {
+          value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+          if (value.length > 10) {
+            value = value.replace(/(\d)(\d{4})$/, '$1-$2');
+          } else {
+            value = value.replace(/(\d)(\d{3})$/, '$1-$2');
+          }
+        }
+        
+        e.target.value = value;
+      });
+    });
+  </script>
+</body>
+</html>
